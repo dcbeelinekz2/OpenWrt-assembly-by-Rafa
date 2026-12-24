@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">WrtForge</string>
+
+    <!-- Navigation -->
+    <string name="nav_builder">Сборка</string>
+    <string name="nav_builds">Очередь</string>
+    <string name="nav_presets">Пресеты</string>
+    <string name="nav_settings">Сервер</string>
+
+    <!-- Hero & Builder Screen -->
+    <string name="hero_badge">OpenWrt ASU Cloud</string>
+    <string name="hero_title">Конструктор прошивок</string>
+    <string name="hero_subtitle">Собирайте кастомные образы через официальный ImageBuilder OpenWrt прямо с телефона</string>
+    <string name="section_release">1. Версия OpenWrt</string>
+    <string name="section_device">2. Целевое устройство</string>
+    <string name="section_packages">3. Пакеты и модули</string>
+    <string name="section_options">4. Параметры образа и первый запуск</string>
+    <string name="btn_select_device">Выбрать роутер</string>
+    <string name="btn_change_device">Изменить</string>
+    <string name="btn_sync_catalog">Обновить каталог</string>
+    <string name="btn_add_packages">Редактор пакетов</string>
+    <string name="btn_edit_uci">Скрипт первого запуска</string>
+    <string name="btn_preview_cli">Команда make image</string>
+    <string name="btn_save_preset">Сохранить как пресет</string>
+    <string name="btn_start_build">Собрать прошивку</string>
+    <string name="btn_building">Отправка запроса...</string>
+
+    <!-- Device Picker -->
+    <string name="device_picker_title">Выбор устройства OpenWrt</string>
+    <string name="device_search_hint">Модель, бренд или target (напр. Archer, GL-MT6000)</string>
+    <string name="device_loading_catalog">Загрузка каталога устройств OpenWrt...</string>
+    <string name="device_empty_search">Ничего не найдено. Попробуйте другой запрос или обновите каталог.</string>
+    <string name="device_catalog_count">В каталоге: %1$d моделей</string>
+
+    <!-- Packages -->
+    <string name="packages_added_label">Добавлено: %1$d</string>
+    <string name="packages_removed_label">Исключено: %1$d</string>
+    <string name="packages_default_label">Базовых: %1$d</string>
+    <string name="packages_editor_title">Пакеты прошивки</string>
+    <string name="packages_manual_hint">Введите имя пакета (например, htop или -dnsmasq)</string>
+    <string name="packages_add_button">Добавить</string>
+    <string name="packages_tab_presets">Подборки</string>
+    <string name="packages_tab_selected">Выбранные</string>
+    <string name="packages_tab_defaults">Базовые</string>
+
+    <!-- Advanced Options -->
+    <string name="option_filesystem">Файловая система</string>
+    <string name="option_fs_auto">Авто</string>
+    <string name="option_fs_squashfs">squashfs</string>
+    <string name="option_fs_ext4">ext4</string>
+    <string name="option_rootfs_size">Размер rootfs (МБ)</string>
+    <string name="option_rootfs_auto">По умолчанию</string>
+    <string name="option_diff_packages">Полный список пакетов (diff_packages)</string>
+    <string name="option_diff_packages_desc">Передаёт точный набор пакетов вместо добавления к базовому</string>
+    <string name="option_uci_title">Скрипт uci-defaults</string>
+    <string name="option_uci_hint">#!/bin/sh\n# Команды выполнятся при первом запуске роутера</string>
+    <string name="option_uci_templates">Быстрые шаблоны</string>
+    <string name="option_uci_apply">Сохранить скрипт</string>
+    <string name="option_uci_clear">Очистить</string>
+
+    <!-- Builds Queue & History -->
+    <string name="builds_title">Сборки и образы</string>
+    <string name="builds_empty_title">Сборок пока нет</string>
+    <string name="builds_empty_desc">Выберите модель роутера и пакеты во вкладке «Сборка», чтобы отправить первый запрос в облако OpenWrt.</string>
+    <string name="builds_status_queued">В очереди (#%1$d)</string>
+    <string name="builds_status_building">Собирается</string>
+    <string name="builds_status_done">Готово</string>
+    <string name="builds_status_failed">Ошибка</string>
+    <string name="builds_action_download">Скачать</string>
+    <string name="builds_action_copy_sha">SHA-256</string>
+    <string name="builds_action_logs">Логи</string>
+    <string name="builds_action_clone">В сборщик</string>
+    <string name="builds_action_refresh">Проверить</string>
+    <string name="builds_action_delete">Удалить</string>
+    <string name="builds_logs_title">Журнал сборки</string>
+    <string name="builds_logs_empty">Сервер пока не вернул логи сборки.</string>
+    <string name="builds_images_title">Доступные образы</string>
+
+    <!-- Presets -->
+    <string name="presets_title">Пресеты конфигураций</string>
+    <string name="presets_section_user">Сохранённые</string>
+    <string name="presets_section_starter">Готовые профили</string>
+    <string name="presets_action_apply">Применить</string>
+    <string name="presets_save_dialog_title">Сохранить пресет</string>
+    <string name="presets_name_hint">Название (например, «Домашний AX3000»)</string>
+    <string name="presets_desc_hint">Краткое описание (необязательно)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Сервер и параметры</string>
+    <string name="settings_asu_section">Сервер Attended Sysupgrade (ASU)</string>
+    <string name="settings_asu_url_label">Адрес ASU API</string>
+    <string name="settings_downloads_url_label">Зеркало downloads.openwrt.org</string>
+    <string name="settings_btn_test_connection">Проверить доступность</string>
+    <string name="settings_btn_reset_urls">Сбросить на официальные</string>
+    <string name="settings_theme_section">Оформление</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_cache_section">Кэш и данные</string>
+    <string name="settings_clear_cache">Очистить кэш устройств</string>
+    <string name="settings_about_section">О приложении</string>
+    <string name="settings_about_text">WrtForge использует официальный OpenWrt Attended Sysupgrade API для облачной компиляции образов без локального SDK. Все скачанные файлы сохраняются в системную папку «Загрузки».</string>
+
+    <!-- Common & Feedback -->
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_copy">Копировать</string>
+    <string name="action_share">Поделиться</string>
+    <string name="msg_copied">Скопировано в буфер обмена</string>
+    <string name="msg_download_started">Загрузка началась — смотрите шторку уведомлений</string>
+    <string name="msg_download_error">Не удалось запустить загрузку</string>
+    <string name="msg_preset_saved">Пресет сохранён</string>
+    <string name="msg_preset_applied">Пресет применён к сборке</string>
+    <string name="msg_cache_cleared">Кэш устройств очищен</string>
+    <string name="msg_connection_ok">Сервер доступен! Релизов: %1$d</string>
+    <string name="msg_connection_error">Ошибка подключения: %1$s</string>
+    <string name="msg_no_device_selected">Сначала выберите устройство OpenWrt</string>
+    <string name="cd_device_icon">Иконка роутера</string>
+    <string name="cd_hero_banner">Схема материнской платы маршрутизатора OpenWrt</string>
+    <string name="cd_empty_builds">Иллюстрация прошивки и пакетов OpenWrt</string>
+    <string name="cd_remove_package">Удалить пакет</string>
+    <string name="cd_copy_hash">Копировать SHA-256</string>
+</resources>

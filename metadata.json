@@ -1,0 +1,6 @@
+{
+  "name": "WrtForge",
+  "description": "Сборщик кастомных прошивок OpenWrt через официальный Attended Sysupgrade (ASU) API с подбором устройств, пакетов, uci-defaults скриптов и загрузкой образов.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
