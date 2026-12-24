@@ -231,62 +231,51 @@ object PackagePresets {
         ),
     )
 
-    val legacyWr740nDevices: List<com.example.data.model.OpenWrtDevice> = listOf(
-        com.example.data.model.OpenWrtDevice(
-            profileId = "tl-wr740n-v4",
-            title = "TP-Link TL-WR740N v4",
-            vendor = "TP-Link",
-            model = "TL-WR740N v4 (4/32 МБ)",
-            target = "ar71xx",
-            subtarget = "tiny",
-            version = "19.07.10",
-        ),
-        com.example.data.model.OpenWrtDevice(
-            profileId = "tl-wr740n-v5",
-            title = "TP-Link TL-WR740N v5",
-            vendor = "TP-Link",
-            model = "TL-WR740N v5 (4/32 МБ)",
-            target = "ar71xx",
-            subtarget = "tiny",
-            version = "19.07.10",
-        ),
-        com.example.data.model.OpenWrtDevice(
-            profileId = "tl-wr740n-v6",
-            title = "TP-Link TL-WR740N v6",
-            vendor = "TP-Link",
-            model = "TL-WR740N v6 (4/32 МБ)",
-            target = "ar71xx",
-            subtarget = "tiny",
-            version = "19.07.10",
-        ),
-        com.example.data.model.OpenWrtDevice(
-            profileId = "tl-wr740n-v3",
-            title = "TP-Link TL-WR740N v3",
-            vendor = "TP-Link",
-            model = "TL-WR740N v3 (4/32 МБ)",
-            target = "ar71xx",
-            subtarget = "tiny",
-            version = "19.07.10",
-        ),
-        com.example.data.model.OpenWrtDevice(
-            profileId = "tl-wr740n-v1",
-            title = "TP-Link TL-WR740N v1",
-            vendor = "TP-Link",
-            model = "TL-WR740N v1 (4/32 МБ)",
-            target = "ar71xx",
-            subtarget = "tiny",
-            version = "19.07.10",
-        ),
-        com.example.data.model.OpenWrtDevice(
-            profileId = "tl-wr741nd-v4",
-            title = "TP-Link TL-WR741ND v4",
-            vendor = "TP-Link",
-            model = "TL-WR741ND v4 (4/32 МБ)",
-            target = "ar71xx",
-            subtarget = "tiny",
-            version = "19.07.10",
-        ),
+    val legacyTpLinkDevices: List<com.example.data.model.OpenWrtDevice> = listOf(
+        // --- 4 MB Flash / 32 MB RAM (ar71xx/tiny) ---
+        com.example.data.model.OpenWrtDevice("tl-wr740n-v4", "TP-Link TL-WR740N v4", "TP-Link", "TL-WR740N v4", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr740n-v5", "TP-Link TL-WR740N v5", "TP-Link", "TL-WR740N v5", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr740n-v6", "TP-Link TL-WR740N v6", "TP-Link", "TL-WR740N v6", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr740n-v3", "TP-Link TL-WR740N v3", "TP-Link", "TL-WR740N v3", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr740n-v2", "TP-Link TL-WR740N v2", "TP-Link", "TL-WR740N v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr740n-v1", "TP-Link TL-WR740N v1", "TP-Link", "TL-WR740N v1", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr741nd-v4", "TP-Link TL-WR741ND v4", "TP-Link", "TL-WR741ND v4", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr741nd-v2", "TP-Link TL-WR741ND v2", "TP-Link", "TL-WR741ND v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr741nd-v1", "TP-Link TL-WR741ND v1", "TP-Link", "TL-WR741ND v1", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr743nd-v2", "TP-Link TL-WR743ND v2", "TP-Link", "TL-WR743ND v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr743nd-v1", "TP-Link TL-WR743ND v1", "TP-Link", "TL-WR743ND v1", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr841-v8", "TP-Link TL-WR841N v8", "TP-Link", "TL-WR841N v8", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr841-v9", "TP-Link TL-WR841N v9", "TP-Link", "TL-WR841N v9", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr841-v10", "TP-Link TL-WR841N v10", "TP-Link", "TL-WR841N v10", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr841-v11", "TP-Link TL-WR841N v11", "TP-Link", "TL-WR841N v11", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr841-v12", "TP-Link TL-WR841N v12", "TP-Link", "TL-WR841N v12", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr941-v2", "TP-Link TL-WR941ND v2", "TP-Link", "TL-WR941ND v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr941-v4", "TP-Link TL-WR941ND v4", "TP-Link", "TL-WR941ND v4", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr941-v5", "TP-Link TL-WR941ND v5", "TP-Link", "TL-WR941ND v5", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr941-v6", "TP-Link TL-WR941ND v6", "TP-Link", "TL-WR941ND v6", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-mr3020-v1", "TP-Link TL-MR3020 v1", "TP-Link", "TL-MR3020 v1", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-mr3220-v2", "TP-Link TL-MR3220 v2", "TP-Link", "TL-MR3220 v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-mr3420-v2", "TP-Link TL-MR3420 v2", "TP-Link", "TL-MR3420 v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wa801nd-v2", "TP-Link TL-WA801ND v2", "TP-Link", "TL-WA801ND v2", "ar71xx", "tiny", "19.07.10", 4, 32),
+        com.example.data.model.OpenWrtDevice("tl-wa901nd-v4", "TP-Link TL-WA901ND v4", "TP-Link", "TL-WA901ND v4", "ar71xx", "tiny", "19.07.10", 4, 32),
+        // --- 8 MB Flash / 32, 64, 128 MB RAM (ar71xx/generic & ramips) ---
+        com.example.data.model.OpenWrtDevice("tl-wr842n-v1", "TP-Link TL-WR842ND v1", "TP-Link", "TL-WR842ND v1", "ar71xx", "generic", "19.07.10", 8, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr842n-v2", "TP-Link TL-WR842ND v2", "TP-Link", "TL-WR842ND v2", "ar71xx", "generic", "19.07.10", 8, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr842n-v3", "TP-Link TL-WR842N v3", "TP-Link", "TL-WR842N v3", "ar71xx", "generic", "19.07.10", 8, 64),
+        com.example.data.model.OpenWrtDevice("tl-wr1043nd-v1", "TP-Link TL-WR1043ND v1", "TP-Link", "TL-WR1043ND v1", "ar71xx", "generic", "19.07.10", 8, 32),
+        com.example.data.model.OpenWrtDevice("tl-wr1043nd-v2", "TP-Link TL-WR1043ND v2", "TP-Link", "TL-WR1043ND v2", "ar71xx", "generic", "19.07.10", 8, 64),
+        com.example.data.model.OpenWrtDevice("tl-wr1043nd-v3", "TP-Link TL-WR1043ND v3", "TP-Link", "TL-WR1043ND v3", "ar71xx", "generic", "19.07.10", 8, 64),
+        com.example.data.model.OpenWrtDevice("tl-wr2543-v1", "TP-Link TL-WR2543N v1", "TP-Link", "TL-WR2543N v1", "ar71xx", "generic", "19.07.10", 8, 64),
+        com.example.data.model.OpenWrtDevice("tl-wdr3500-v1", "TP-Link TL-WDR3500 v1", "TP-Link", "TL-WDR3500 v1", "ar71xx", "generic", "19.07.10", 8, 128),
+        com.example.data.model.OpenWrtDevice("tl-wdr3600-v1", "TP-Link TL-WDR3600 v1", "TP-Link", "TL-WDR3600 v1", "ar71xx", "generic", "19.07.10", 8, 128),
+        com.example.data.model.OpenWrtDevice("tl-wdr4300-v1", "TP-Link TL-WDR4300 v1", "TP-Link", "TL-WDR4300 v1", "ar71xx", "generic", "19.07.10", 8, 128),
+        com.example.data.model.OpenWrtDevice("tl-wr841n-v13", "TP-Link TL-WR841N v13", "TP-Link", "TL-WR841N v13", "ramips", "mt76x8", "19.07.10", 8, 64),
+        com.example.data.model.OpenWrtDevice("ArcherC20i", "TP-Link Archer C20i", "TP-Link", "Archer C20i", "ramips", "mt7620", "19.07.10", 8, 64),
+        com.example.data.model.OpenWrtDevice("ArcherC50v1", "TP-Link Archer C50 v1", "TP-Link", "Archer C50 v1", "ramips", "mt7620", "19.07.10", 8, 64),
     )
+
+    val legacyWr740nDevices: List<com.example.data.model.OpenWrtDevice>
+        get() = legacyTpLinkDevices
 
     // Approximate compressed squashfs footprint (KB) for 19.07 ar71xx/tiny planning
     private val pkgSizeKb: Map<String, Int> = mapOf(
@@ -330,6 +319,12 @@ object PackagePresets {
         "libuclient" to 32,
         "firewall" to 60,
         "iptables" to 120,
+        "kmod-usb-core" to 85,
+        "kmod-usb2" to 42,
+        "kmod-usb-ohci" to 28,
+        "kmod-usb-storage" to 55,
+        "kmod-fs-ext4" to 110,
+        "zram-swap" to 22,
     )
 
     val debloatGroups: List<com.example.data.model.DebloatGroup> = listOf(
@@ -391,6 +386,13 @@ object PackagePresets {
             warning = "Опасно для роутера, подключённого напрямую к интернету",
             disabledServices = listOf("firewall"),
         ),
+        com.example.data.model.DebloatGroup(
+            id = "usb_unused",
+            title = "Вырезать USB-стек и ext4",
+            description = "Безопасно для роутеров без USB-порта (TL-WR740N, WR841N, WR941ND и др.)",
+            packagesToRemove = listOf("kmod-usb-core", "kmod-usb2", "kmod-usb-ohci", "kmod-usb-storage", "kmod-fs-ext4"),
+            approxSavedKb = 320,
+        ),
     )
 
     val optionalServices: List<Pair<String, String>> = listOf(
@@ -404,7 +406,7 @@ object PackagePresets {
     )
 
     /**
-     * Parses a raw package/cleanup snippet copied from forums (e.g. 4PDA):
+     * Parses a raw package/cleanup snippet copied from guides (e.g. DCBEELINEKZ profile):
      * supports `PACKAGES="-ppp -ip6tables luci"`, spaces, commas, or newlines.
      */
     fun parseRawPackageList(raw: String): Pair<Set<String>, Set<String>> {
@@ -447,9 +449,11 @@ object PackagePresets {
     fun estimateTinyFlash(
         addedPackages: Set<String>,
         removedPackages: Set<String>,
+        flashMb: Int = 4,
     ): com.example.data.model.FlashEstimate {
-        // Base kernel + rootfs + Wi-Fi ath9k for OpenWrt 19.07.10 ar71xx/tiny (~3450 KB)
-        var total = 3450
+        val is8Mb = flashMb >= 8
+        // Base kernel + rootfs + Wi-Fi for OpenWrt 19.07.10 (ar71xx/tiny ~3450 KB; 8 MB generic ~3850 KB)
+        var total = if (is8Mb) 3850 else 3450
         addedPackages.forEach { pkg ->
             total += pkgSizeKb[pkg] ?: 110
         }
@@ -458,15 +462,15 @@ object PackagePresets {
         }
         return com.example.data.model.FlashEstimate(
             estimatedKb = total.coerceAtLeast(2200),
-            limitKb = 3968,
+            limitKb = if (is8Mb) 7936 else 3968,
         )
     }
 
     val uciTemplates: List<UciTemplate> = listOf(
         UciTemplate(
-            id = "wifi_mac_4pda",
+            id = "wifi_mac_dcbeelinekz",
             title = "Wi-Fi авто (OpenWrt-XXXX из MAC)",
-            description = "Скрипт 99_wireless_on с 4PDA: включает wlan0 и задаёт SSID по последним 4 символам MAC",
+            description = "Скрипт 99_wireless_on (DCBEELINEKZ): включает wlan0 и задаёт SSID по последним 4 символам MAC",
             script = com.example.data.model.SourceBuildTweaks.WIRELESS_ON_SCRIPT.removePrefix("#!/bin/sh\n\n").removeSuffix("\n\nexit 0"),
         ),
         UciTemplate(

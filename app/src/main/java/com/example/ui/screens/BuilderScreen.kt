@@ -160,12 +160,12 @@ fun BuilderScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Режим TL-WR740N • OpenWrt 19.07.10",
+                                    text = "Старые TP-Link (4/32 и 8/64 МБ) • OpenWrt 19.07.10",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 Text(
-                                    text = "4/32 МБ flash: подбор ревизий v1–v6, готовые .bin и скрипт сборки",
+                                    text = "WR740N, WR841N, WR941ND, WR842N, WR1043ND, WDR3600/4300, Archer C20i/C50 и др.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -264,7 +264,7 @@ fun BuilderScreen(
                                     Text(
                                         text = when {
                                             isSnapshot -> "SNAPSHOT"
-                                            isLegacy -> "v$ver (4МБ)"
+                                            isLegacy -> "v$ver (legacy)"
                                             else -> "v$ver"
                                         },
                                         fontFamily = JetBrainsMonoFamily,
@@ -313,23 +313,54 @@ fun BuilderScreen(
                                     )
                                 }
                             }
-                            Text(
-                                text = "Быстрый выбор ревизии TL-WR740N (ar71xx/tiny):",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onTertiaryContainer,
-                            )
-                            FlowRow(
+                            var legacyMemFilter by remember { mutableStateOf(0) } // 0 = all, 4 = 4/32, 8 = 8/64+
+                            val filteredLegacy = remember(legacyWr740nDevices, legacyMemFilter) {
+                                when (legacyMemFilter) {
+                                    4 -> legacyWr740nDevices.filter { it.flashMb == 4 }
+                                    8 -> legacyWr740nDevices.filter { it.flashMb >= 8 }
+                                    else -> legacyWr740nDevices
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                legacyWr740nDevices.forEach { dev ->
+                                Text(
+                                    text = "Модели TP-Link (${filteredLegacy.size}):",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                            ) {
+                                listOf(0 to "Все", 4 to "4/32 МБ", 8 to "8/32–128 МБ").forEach { (code, label) ->
+                                    FilterChip(
+                                        selected = legacyMemFilter == code,
+                                        onClick = { legacyMemFilter = code },
+                                        label = { Text(label, fontSize = 11.sp) },
+                                        modifier = Modifier.testTag("legacy_filter_$code"),
+                                    )
+                                }
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                filteredLegacy.forEach { dev ->
                                     val selected = uiState.selectedDevice?.profileId == dev.profileId
+                                    val memTag = if (dev.flashMb > 0 && dev.ramMb > 0) " (${dev.flashMb}/${dev.ramMb})" else ""
                                     FilterChip(
                                         selected = selected,
                                         onClick = { onActivateLegacyWr740n(dev) },
                                         label = {
                                             Text(
-                                                text = dev.profileId.removePrefix("tl-").uppercase(),
+                                                text = dev.model + memTag,
                                                 fontFamily = JetBrainsMonoFamily,
                                                 fontSize = 11.sp,
                                             )
@@ -458,6 +489,9 @@ fun BuilderScreen(
                                     verticalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
                                     TechBadge(text = device.fullTarget)
+                                    device.memoryBadge?.let { mem ->
+                                        TechBadge(text = mem, accentColor = WrtCyan)
+                                    }
                                     uiState.profileDetails?.archPackages?.takeIf { it.isNotBlank() }?.let { arch ->
                                         TechBadge(text = arch, accentColor = WrtEmerald)
                                     }
@@ -536,6 +570,7 @@ fun BuilderScreen(
 
                             if (uiState.isTinyFlashDevice) {
                                 val estimate = uiState.flashEstimate
+                                val flashMbLabel = if (estimate.limitKb > 5000) 8 else 4
                                 val meterColor = when {
                                     estimate.isOverLimit -> WrtRose
                                     estimate.isTight -> WrtAmber
@@ -556,7 +591,7 @@ fun BuilderScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                         ) {
                                             Text(
-                                                text = "Оценка flash (4 МБ)",
+                                                text = "Оценка flash ($flashMbLabel МБ)",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 color = meterColor,
                                                 fontWeight = FontWeight.SemiBold,
@@ -579,7 +614,7 @@ fun BuilderScreen(
                                         )
                                         if (estimate.isOverLimit) {
                                             Text(
-                                                text = "Образ не поместится в 4 МБ! Примените пресет «TL-WR740N» во вкладке Пресеты или исключите пакеты (ppp, ipv6, luci-ssl).",
+                                                text = "Образ не поместится в $flashMbLabel МБ! Откройте «Очистка прошивки / DCBEELINEKZ» или исключите лишние пакеты.",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = WrtRose,
                                             )
@@ -667,7 +702,7 @@ fun BuilderScreen(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = if (uiState.disabledServices.isEmpty()) {
-                                        "Очистка прошивки / импорт с 4PDA"
+                                        "Очистка прошивки / DCBEELINEKZ"
                                     } else {
                                         "Очистка прошивки (откл. служб: ${uiState.disabledServices.size})"
                                     },

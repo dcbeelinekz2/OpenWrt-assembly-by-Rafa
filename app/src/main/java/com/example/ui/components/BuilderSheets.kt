@@ -729,7 +729,7 @@ fun CliPreviewDialog(
     onShare: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    // 0 = make image, 1 = ImageBuilder .sh, 2 = 4PDA Source Build .sh
+    // 0 = make image, 1 = ImageBuilder .sh, 2 = DCBEELINEKZ Source Build .sh
     var mode by remember(isLegacy19, hasSourceTweaks) {
         mutableIntStateOf(
             when {
@@ -751,7 +751,7 @@ fun CliPreviewDialog(
         title = {
             Text(
                 when (mode) {
-                    2 -> "Сборка из исходников 4PDA (.sh)"
+                    2 -> "Сборка из исходников (DCBEELINEKZ)"
                     1 -> "Скрипт ImageBuilder (.sh)"
                     else -> stringResource(R.string.btn_preview_cli)
                 }
@@ -776,12 +776,12 @@ fun CliPreviewDialog(
                     FilterChip(
                         selected = mode == 2,
                         onClick = { mode = 2 },
-                        label = { Text("4PDA src") },
+                        label = { Text("DCBEELINEKZ") },
                     )
                 }
                 Text(
                     text = when (mode) {
-                        2 -> "Полный скрипт сборки из исходников v19.07.10 с вашим .config, zram, squashfs 256k, 99_wireless_on и опциональным патчем tplinkpart.c."
+                        2 -> "Полный скрипт сборки OpenWrt v19.07.10 с профилем автора DCBEELINEKZ: .config, zram, squashfs 256k, безопасная очистка ядра, 99_wireless_on и опциональный патч tplinkpart.c."
                         1 -> "Готовый скрипт для Linux/WSL/Termux (proot): сам скачает архив OpenWrt ImageBuilder, добавит uci-defaults и соберёт .bin."
                         else -> "Используйте эту команду внутри распакованной папки OpenWrt ImageBuilder:"
                     },

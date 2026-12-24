@@ -301,7 +301,7 @@ fun WrtForgeApp(viewModel: MainViewModel) {
             onToggleGroup = viewModel::toggleDebloatGroup,
             onToggleService = viewModel::toggleDisabledService,
             onUpdateSourceTweaks = viewModel::updateSourceTweaks,
-            onApply4PdaProfile = viewModel::apply4PdaFullProfile,
+            onApplyDcbeelinekzProfile = viewModel::applyDcbeelinekzProfile,
             onApplyRawList = viewModel::applyRawCleanupList,
             onDismiss = { showDebloat = false },
         )

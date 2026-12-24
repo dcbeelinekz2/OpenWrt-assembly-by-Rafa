@@ -40,9 +40,13 @@ data class OpenWrtDevice(
     val target: String,
     val subtarget: String,
     val version: String,
+    val flashMb: Int = 0,
+    val ramMb: Int = 0,
 ) {
     val fullTarget: String get() = "$target/$subtarget"
     val uniqueKey: String get() = "$version|$target|$subtarget|$profileId"
+    val memoryBadge: String?
+        get() = if (flashMb > 0 && ramMb > 0) "$flashMb/$ramMb МБ" else null
 }
 
 data class DeviceProfileDetails(
@@ -93,6 +97,17 @@ data class SourceBuildTweaks(
     val stripKernelSysRq: Boolean = false,
     val stripMac80211Debugfs: Boolean = false,
     val stripMac80211Mesh: Boolean = false,
+    // Safe additional OpenWrt stripping options (no overlay/wifi breakage)
+    val disableGlobalIpv6: Boolean = false,
+    val stripUserspaceDebug: Boolean = false,
+    val disableKernelAio: Boolean = false,
+    val disableKernelCgroups: Boolean = false,
+    val disableKernelNamespaces: Boolean = false,
+    val disableKernelPerfEvents: Boolean = false,
+    val disableKernelAudit: Boolean = false,
+    val disableKernelPrintkTime: Boolean = false,
+    val stripBusyboxVerboseUsage: Boolean = false,
+    val stripBusyboxIpv6: Boolean = false,
     val stripKernelExports: Boolean = false,
     val useMklibs: Boolean = false,
 ) {
@@ -113,12 +128,24 @@ data class SourceBuildTweaks(
             stripKernelSysRq,
             stripMac80211Debugfs,
             stripMac80211Mesh,
+            disableGlobalIpv6,
+            stripUserspaceDebug,
+            disableKernelAio,
+            disableKernelCgroups,
+            disableKernelNamespaces,
+            disableKernelPerfEvents,
+            disableKernelAudit,
+            disableKernelPrintkTime,
+            stripBusyboxVerboseUsage,
+            stripBusyboxIpv6,
             stripKernelExports,
             useMklibs,
         ).count { it }
 
     companion object {
-        val PROFILE_4PDA_WR740N = SourceBuildTweaks(
+        const val PROFILE_AUTHOR = "DCBEELINEKZ"
+
+        val PROFILE_DCBEELINEKZ = SourceBuildTweaks(
             enableZramSwap = true,
             enableProcdZramTmpfs = true,
             replaceViWithNano = true,
@@ -134,6 +161,17 @@ data class SourceBuildTweaks(
             stripKernelSysRq = true,
             stripMac80211Debugfs = true,
             stripMac80211Mesh = true,
+            // Safe zero-harm extras
+            disableGlobalIpv6 = true,
+            stripUserspaceDebug = true,
+            disableKernelAio = true,
+            disableKernelCgroups = true,
+            disableKernelNamespaces = true,
+            disableKernelPerfEvents = true,
+            disableKernelAudit = true,
+            disableKernelPrintkTime = true,
+            stripBusyboxVerboseUsage = true,
+            stripBusyboxIpv6 = true,
             stripKernelExports = false, // Author explicitly noted not enabled
             useMklibs = false, // Author explicitly noted not enabled
         )

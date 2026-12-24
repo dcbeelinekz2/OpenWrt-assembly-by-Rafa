@@ -81,12 +81,27 @@ data class BuilderUiState(
 
     val isTinyFlashDevice: Boolean
         get() = selectedDevice?.subtarget?.equals("tiny", ignoreCase = true) == true ||
+            selectedDevice?.flashMb in listOf(4, 8) ||
             selectedDevice?.profileId?.contains("wr740", ignoreCase = true) == true ||
             selectedDevice?.profileId?.contains("wr741", ignoreCase = true) == true ||
             selectedVersion.isLegacy19Version
 
+    val flashMbForEstimate: Int
+        get() = when {
+            (selectedDevice?.flashMb ?: 0) >= 8 -> 8
+            selectedDevice?.subtarget?.equals("tiny", ignoreCase = true) == true -> 4
+            selectedDevice?.profileId?.contains("wr740", ignoreCase = true) == true -> 4
+            selectedDevice?.flashMb == 4 -> 4
+            selectedVersion.isLegacy19Version -> 4
+            else -> 8
+        }
+
     val flashEstimate: FlashEstimate
-        get() = PackagePresets.estimateTinyFlash(addedPackages, removedPackages)
+        get() = PackagePresets.estimateTinyFlash(
+            addedPackages = addedPackages,
+            removedPackages = removedPackages,
+            flashMb = flashMbForEstimate,
+        )
 
     val effectivePackages: List<String>
         get() {
@@ -174,10 +189,11 @@ data class BuilderUiState(
     }
 
     fun build4PdaConfigFragment(): String {
-        val dev = selectedDevice ?: PackagePresets.legacyWr740nDevices.first()
+        val dev = selectedDevice ?: PackagePresets.legacyTpLinkDevices.first()
         val t = sourceTweaks
         return buildString {
-            appendLine("# Профиль сборки OpenWrt ${dev.version} для ${dev.title} (4PDA)")
+            appendLine("# Профиль сборки OpenWrt ${dev.version} для ${dev.title}")
+            appendLine("# Автор оптимизаций: ${SourceBuildTweaks.PROFILE_AUTHOR}")
             appendLine("CONFIG_TARGET_${dev.target}=y")
             appendLine("CONFIG_TARGET_${dev.target}_${dev.subtarget}=y")
             appendLine("CONFIG_TARGET_${dev.target}_${dev.subtarget}_DEVICE_${dev.profileId}=y")
@@ -211,6 +227,17 @@ data class BuilderUiState(
             if (t.stripKernelSysRq) appendLine("# CONFIG_KERNEL_MAGIC_SYSRQ is not set")
             if (t.stripMac80211Debugfs) appendLine("# CONFIG_PACKAGE_MAC80211_DEBUGFS is not set")
             if (t.stripMac80211Mesh) appendLine("# CONFIG_PACKAGE_MAC80211_MESH is not set")
+            // Безопасная дополнительная очистка (без вреда overlay/Wi-Fi/загрузке)
+            if (t.disableGlobalIpv6) appendLine("# CONFIG_IPV6 is not set")
+            if (t.stripUserspaceDebug) appendLine("# CONFIG_DEBUG is not set")
+            if (t.disableKernelAio) appendLine("# CONFIG_KERNEL_AIO is not set")
+            if (t.disableKernelCgroups) appendLine("# CONFIG_KERNEL_CGROUPS is not set")
+            if (t.disableKernelNamespaces) appendLine("# CONFIG_KERNEL_NAMESPACES is not set")
+            if (t.disableKernelPerfEvents) appendLine("# CONFIG_KERNEL_PERF_EVENTS is not set")
+            if (t.disableKernelAudit) appendLine("# CONFIG_KERNEL_AUDIT is not set")
+            if (t.disableKernelPrintkTime) appendLine("# CONFIG_KERNEL_PRINTK_TIME is not set")
+            if (t.stripBusyboxVerboseUsage) appendLine("# CONFIG_BUSYBOX_CONFIG_FEATURE_VERBOSE_USAGE is not set")
+            if (t.stripBusyboxIpv6) appendLine("# CONFIG_BUSYBOX_CONFIG_FEATURE_IPV6 is not set")
             if (t.stripKernelExports) appendLine("CONFIG_STRIP_KERNEL_EXPORTS=y")
             if (t.useMklibs) appendLine("CONFIG_USE_MKLIBS=y")
             // Reflect added/removed packages in .config
@@ -226,13 +253,14 @@ data class BuilderUiState(
     }
 
     fun build4PdaSourceBuildScript(): String {
-        val dev = selectedDevice ?: PackagePresets.legacyWr740nDevices.first()
+        val dev = selectedDevice ?: PackagePresets.legacyTpLinkDevices.first()
         val t = sourceTweaks
         val verTag = if (dev.version.startsWith("19.07")) "v${dev.version}" else "v19.07.10"
         return buildString {
             appendLine("#!/usr/bin/env bash")
             appendLine("set -e")
-            appendLine("# Полная сборка OpenWrt $verTag из исходников (настройки 4PDA)")
+            appendLine("# Полная сборка OpenWrt $verTag из исходников (профиль ${SourceBuildTweaks.PROFILE_AUTHOR})")
+            appendLine("# Автор оптимизаций: ${SourceBuildTweaks.PROFILE_AUTHOR}")
             appendLine("git clone --depth 1 --branch $verTag https://github.com/openwrt/openwrt.git openwrt-$verTag")
             appendLine("cd openwrt-$verTag")
             appendLine("./scripts/feeds update -a && ./scripts/feeds install -a")
@@ -425,16 +453,31 @@ class MainViewModel(private val repository: OpenWrtRepository) : ViewModel() {
         ensureCatalogLoaded(version, force = false)
     }
 
-    fun activateLegacyWr740nMode(device: OpenWrtDevice = PackagePresets.legacyWr740nDevices.first()) {
-        val minLuciPreset = PackagePresets.builtInPresets.first { it.id == -10L }
+    fun activateLegacyWr740nMode(device: OpenWrtDevice = PackagePresets.legacyTpLinkDevices.first()) {
+        val is8Mb = device.flashMb >= 8
+        val preset = if (is8Mb) {
+            PackagePresets.builtInPresets.first { it.id == -1L }
+        } else {
+            PackagePresets.builtInPresets.first { it.id == -10L }
+        }
+        val added = if (is8Mb) {
+            linkedSetOf("luci", "luci-i18n-base-ru", "nano", "zram-swap")
+        } else {
+            preset.addedPackages.toCollection(linkedSetOf())
+        }
+        val removed = if (is8Mb) {
+            linkedSetOf("ip6tables", "odhcp6c", "odhcpd-ipv6only", "kmod-ipv6", "vi")
+        } else {
+            preset.removedPackages.toCollection(linkedSetOf())
+        }
         _uiState.update {
             val versions = (it.availableVersions + OpenWrtNetwork.LEGACY_19_VERSION).distinct()
             it.copy(
                 availableVersions = versions,
                 selectedVersion = OpenWrtNetwork.LEGACY_19_VERSION,
                 selectedDevice = device,
-                addedPackages = minLuciPreset.addedPackages.toCollection(linkedSetOf()),
-                removedPackages = minLuciPreset.removedPackages.toCollection(linkedSetOf()),
+                addedPackages = added,
+                removedPackages = removed,
                 selectedFilesystem = "squashfs",
                 rootfsSizeMb = null,
                 diffPackages = true,
@@ -444,7 +487,8 @@ class MainViewModel(private val repository: OpenWrtRepository) : ViewModel() {
         selectDevice(device)
         ensureCatalogLoaded(OpenWrtNetwork.LEGACY_19_VERSION, force = false)
         viewModelScope.launch {
-            _events.emit(UiEvent.Snackbar("Режим OpenWrt 19.07.10 включён для ${device.title}"))
+            val memInfo = device.memoryBadge?.let { " ($it)" }.orEmpty()
+            _events.emit(UiEvent.Snackbar("OpenWrt 19.07.10 включён для ${device.title}$memInfo"))
         }
     }
 
@@ -705,7 +749,7 @@ class MainViewModel(private val repository: OpenWrtRepository) : ViewModel() {
         }
     }
 
-    fun apply4PdaFullProfile() {
+    fun applyDcbeelinekzProfile() {
         _uiState.update { state ->
             val newAdded = state.addedPackages.toMutableSet().apply {
                 add("zram-swap")
@@ -723,17 +767,21 @@ class MainViewModel(private val repository: OpenWrtRepository) : ViewModel() {
                 add("odhcpd")
             }
             state.copy(
-                sourceTweaks = SourceBuildTweaks.PROFILE_4PDA_WR740N,
+                sourceTweaks = SourceBuildTweaks.PROFILE_DCBEELINEKZ,
                 addedPackages = newAdded,
                 removedPackages = newRemoved,
                 disabledServices = newDisabled,
                 selectedFilesystem = "squashfs",
                 selectedVersion = OpenWrtNetwork.LEGACY_19_VERSION,
-                selectedDevice = state.selectedDevice ?: PackagePresets.legacyWr740nDevices.first(),
+                selectedDevice = state.selectedDevice ?: PackagePresets.legacyTpLinkDevices.first(),
             )
         }
         viewModelScope.launch {
-            _events.emit(UiEvent.Snackbar("Профиль очистки 4PDA применён (zram, nano, squashfs 256k, ядро, Wi-Fi MAC)"))
+            _events.emit(
+                UiEvent.Snackbar(
+                    "Профиль ${SourceBuildTweaks.PROFILE_AUTHOR} применён (zram, nano, squashfs 256k, безопасная очистка ядра и Wi-Fi MAC)"
+                )
+            )
         }
     }
 

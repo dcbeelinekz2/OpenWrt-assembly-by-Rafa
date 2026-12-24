@@ -67,7 +67,7 @@ fun DebloatSheet(
     onToggleGroup: (DebloatGroup) -> Unit,
     onToggleService: (String) -> Unit,
     onUpdateSourceTweaks: ((SourceBuildTweaks) -> SourceBuildTweaks) -> Unit,
-    onApply4PdaProfile: () -> Unit,
+    onApplyDcbeelinekzProfile: () -> Unit,
     onApplyRawList: (String, Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -100,7 +100,7 @@ fun DebloatSheet(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Очистка и твики 4PDA",
+                        text = "Очистка и твики ${SourceBuildTweaks.PROFILE_AUTHOR}",
                         style = MaterialTheme.typography.titleLarge,
                     )
                 }
@@ -115,7 +115,7 @@ fun DebloatSheet(
                 Tab(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    text = { Text("4PDA (${sourceTweaks.activeCount})") },
+                    text = { Text("Твики (${sourceTweaks.activeCount})") },
                 )
                 Tab(
                     selected = selectedTab == 1,
@@ -145,15 +145,15 @@ fun DebloatSheet(
                     ) {
                         item {
                             Button(
-                                onClick = onApply4PdaProfile,
+                                onClick = onApplyDcbeelinekzProfile,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .testTag("apply_4pda_profile_button"),
+                                    .testTag("apply_dcbeelinekz_profile_button"),
                                 shape = RoundedCornerShape(14.dp),
                             ) {
                                 Icon(Icons.Rounded.AutoFixHigh, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Применить профиль 4PDA (всё сразу)")
+                                Text("Применить профиль ${SourceBuildTweaks.PROFILE_AUTHOR}")
                             }
                         }
 
@@ -175,7 +175,7 @@ fun DebloatSheet(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "Опции ядра, squashfs и tplinkpart.c применяются в скрипте полной сборки из исходников (.config). Не отключайте debugfs ядра — пропадёт overlay!",
+                                        text = "Автор профиля: ${SourceBuildTweaks.PROFILE_AUTHOR}. Опции ядра, squashfs и tplinkpart.c применяются в скрипте сборки из исходников (.config). Не отключайте debugfs ядра — пропадёт overlay!",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -301,6 +301,98 @@ fun DebloatSheet(
                                 subtitle = "Убирает неиспользуемую поддержку mesh-сетей",
                                 checked = sourceTweaks.stripMac80211Mesh,
                                 onToggle = { onUpdateSourceTweaks { it.copy(stripMac80211Mesh = !it.stripMac80211Mesh) } },
+                            )
+                        }
+
+                        item { TweakHeader("Безопасная очистка (без вреда прошивке)") }
+                        item {
+                            TweakSwitchCard(
+                                title = "Глобально выключить IPv6",
+                                subtitle = "# CONFIG_IPV6 is not set — уменьшает ядро и библиотеки",
+                                badge = "safe",
+                                checked = sourceTweaks.disableGlobalIpv6,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableGlobalIpv6 = !it.disableGlobalIpv6) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Убрать отладку userspace",
+                                subtitle = "# CONFIG_DEBUG is not set — без debug-символов в пакетах",
+                                badge = "safe",
+                                checked = sourceTweaks.stripUserspaceDebug,
+                                onToggle = { onUpdateSourceTweaks { it.copy(stripUserspaceDebug = !it.stripUserspaceDebug) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Отключить KERNEL_AIO",
+                                subtitle = "Асинхронный ввод-вывод (не нужен на простых роутерах)",
+                                badge = "safe",
+                                checked = sourceTweaks.disableKernelAio,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableKernelAio = !it.disableKernelAio) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Отключить KERNEL_CGROUPS",
+                                subtitle = "Контейнерные группы (не используются на 4/32 и 8/64)",
+                                badge = "safe",
+                                checked = sourceTweaks.disableKernelCgroups,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableKernelCgroups = !it.disableKernelCgroups) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Отключить KERNEL_NAMESPACES",
+                                subtitle = "Пространства имён контейнеров (экономия ядра и RAM)",
+                                badge = "safe",
+                                checked = sourceTweaks.disableKernelNamespaces,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableKernelNamespaces = !it.disableKernelNamespaces) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Отключить KERNEL_PERF_EVENTS",
+                                subtitle = "Счётчики профилирования производительности ядра",
+                                badge = "safe",
+                                checked = sourceTweaks.disableKernelPerfEvents,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableKernelPerfEvents = !it.disableKernelPerfEvents) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Отключить KERNEL_AUDIT",
+                                subtitle = "Подсистема аудита ядра (не нужна домашним роутерам)",
+                                badge = "safe",
+                                checked = sourceTweaks.disableKernelAudit,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableKernelAudit = !it.disableKernelAudit) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Отключить KERNEL_PRINTK_TIME",
+                                subtitle = "Убирает метки времени в раннем логе ядра",
+                                badge = "safe",
+                                checked = sourceTweaks.disableKernelPrintkTime,
+                                onToggle = { onUpdateSourceTweaks { it.copy(disableKernelPrintkTime = !it.disableKernelPrintkTime) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Урезать справку BusyBox",
+                                subtitle = "# CONFIG_BUSYBOX_CONFIG_FEATURE_VERBOSE_USAGE is not set",
+                                badge = "safe",
+                                checked = sourceTweaks.stripBusyboxVerboseUsage,
+                                onToggle = { onUpdateSourceTweaks { it.copy(stripBusyboxVerboseUsage = !it.stripBusyboxVerboseUsage) } },
+                            )
+                        }
+                        item {
+                            TweakSwitchCard(
+                                title = "Выключить IPv6 в BusyBox",
+                                subtitle = "# CONFIG_BUSYBOX_CONFIG_FEATURE_IPV6 is not set",
+                                badge = "safe",
+                                checked = sourceTweaks.stripBusyboxIpv6,
+                                onToggle = { onUpdateSourceTweaks { it.copy(stripBusyboxIpv6 = !it.stripBusyboxIpv6) } },
                             )
                         }
 
